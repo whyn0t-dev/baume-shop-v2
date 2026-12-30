@@ -30,20 +30,6 @@ import {
 	getExperts,
 } from "../lib/api";
 import { useCart } from "../lib/cart";
-import Marquee from "../components/motion/Marquee";
-import BaumeJar from "../components/motion/BaumeJar";
-import ShapedFrame from "../components/motion/ShapedFrame";
-import Sticker from "../components/motion/Sticker";
-
-const BANDEAU = [
-	"Conseil humain",
-	"Boutique à Genève",
-	"Sans tabou",
-	"Choisi avec des expertes",
-	"Matières douces",
-];
-
-const delay = (i, step = 90) => ({ "--reveal-delay": `${i * step}ms` });
 
 const STATS = [
 	{ icon: Users, value: "+2 000", label: "clientes fidèles" },
@@ -147,16 +133,13 @@ export default function HomePage() {
 
 			{/* 2. RÉASSURANCE */}
 			<TrustBar />
-			<Marquee items={BANDEAU} className="bg-baume-burgundy text-baume-ivory py-6 md:py-8" />
 
 			{/* 3. STATS */}
 			<section className="baume-container py-12 md:py-16">
 				<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-					{STATS.map(({ icon: Icon, value, label }, i) => (
+					{STATS.map(({ icon: Icon, value, label }) => (
 						<div
 							key={label}
-							data-reveal
-							style={delay(i)}
 							className="group rounded-2xl bg-baume-white border border-baume-border px-5 py-6 flex flex-col gap-3 hover:border-baume-burgundy/30 hover:shadow-sm transition-all"
 						>
 							<span className="h-10 w-10 rounded-full bg-baume-ivory border border-baume-border inline-flex items-center justify-center group-hover:bg-baume-burgundy/5 transition-colors">
@@ -227,7 +210,7 @@ export default function HomePage() {
 
 			{/* 5. SHOP PAR BESOIN */}
 			<section className="baume-container py-16 md:py-24">
-				<div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+				<div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
 					<div>
 						<p className="text-[12px] uppercase tracking-[0.2em] text-baume-burgundy font-semibold mb-2">
 							Par besoin
@@ -245,10 +228,8 @@ export default function HomePage() {
 					</Link>
 				</div>
 				<div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-					{needs.map((n, i) => (
-						<div key={n.slug} data-reveal style={delay(i % 3)}>
-							<BesoinCard need={n} />
-						</div>
+					{needs.map((n) => (
+						<BesoinCard key={n.slug} need={n} />
 					))}
 				</div>
 			</section>
@@ -256,7 +237,7 @@ export default function HomePage() {
 			{/* 6. BEST-SELLERS */}
 			<section className="bg-baume-white border-y border-baume-border">
 				<div className="baume-container py-16 md:py-24">
-					<div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+					<div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
 						<div>
 							<p className="text-[12px] uppercase tracking-[0.2em] text-baume-burgundy font-semibold mb-2">
 								Best-sellers
@@ -274,13 +255,12 @@ export default function HomePage() {
 						</Link>
 					</div>
 					<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-						{bestsellers.map((p, i) => (
-							<div key={p.id} data-reveal style={delay(i)}>
-								<ProductCard
-									product={p}
-									onQuickAdd={(prod) => addItem(prod, { quantity: 1 })}
-								/>
-							</div>
+						{bestsellers.map((p) => (
+							<ProductCard
+								key={p.id}
+								product={p}
+								onQuickAdd={(prod) => addItem(prod, { quantity: 1 })}
+							/>
 						))}
 					</div>
 				</div>
@@ -289,24 +269,14 @@ export default function HomePage() {
 			{/* 7. SECTION ÉDITORIALE SPLIT */}
 			<section className="baume-container py-16 md:py-24">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-[28px] overflow-hidden border border-baume-border">
-					<div className="relative grid place-items-center bg-baume-taupe/35 p-10 md:p-14">
-						<div data-reveal className="relative w-full max-w-[440px]">
-							<ShapedFrame shape="fleur" className="w-full aspect-square">
-								<img
-									src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80"
-									alt="Femme épanouie — routine bien-être Baume"
-									className="baume-drift w-full h-full object-cover"
-									loading="lazy"
-								/>
-							</ShapedFrame>
-							<Sticker
-								tone="burgundy"
-								angle={10}
-								className="-right-3 top-[4%] h-24 w-28 md:h-28 md:w-36 text-[17px] md:text-[21px]"
-							>
-								{"Sans\njugement"}
-							</Sticker>
-						</div>
+					<div className="relative aspect-[4/3] lg:aspect-auto min-h-[380px]">
+						<img
+							src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85"
+							alt="Femme épanouie — routine bien-être Baume"
+							className="w-full h-full object-cover"
+							loading="lazy"
+						/>
+						<div className="absolute inset-0 bg-gradient-to-t from-baume-burgundy/20 to-transparent" />
 					</div>
 					<div className="bg-baume-burgundy p-8 md:p-12 lg:p-14 flex flex-col justify-center">
 						<p className="text-[11px] uppercase tracking-[0.3em] text-baume-white/60 font-semibold mb-5">
@@ -328,7 +298,7 @@ export default function HomePage() {
 						</p>
 						<div className="mt-8 flex flex-wrap gap-3">
 							<Link
-								to="/a-propos"
+								to="/about"
 								className="h-11 px-6 inline-flex items-center gap-2 rounded-full bg-baume-white text-baume-burgundy font-semibold text-[14px] hover:bg-baume-ivory transition-colors"
 							>
 								Notre histoire <ArrowRight className="h-4 w-4" />
@@ -347,7 +317,7 @@ export default function HomePage() {
 			{/* 8. NOS ENGAGEMENTS */}
 			<section className="bg-baume-white border-y border-baume-border">
 				<div className="baume-container py-16 md:py-24">
-					<div data-reveal className="text-center max-w-[580px] mx-auto mb-12">
+					<div className="text-center max-w-[580px] mx-auto mb-12">
 						<p className="text-[12px] uppercase tracking-[0.22em] text-baume-burgundy font-semibold mb-3">
 							Nos engagements
 						</p>
@@ -356,11 +326,9 @@ export default function HomePage() {
 						</h2>
 					</div>
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-						{ENGAGEMENTS.map(({ icon: Icon, titre, texte }, i) => (
+						{ENGAGEMENTS.map(({ icon: Icon, titre, texte }) => (
 							<div
 								key={titre}
-								data-reveal
-								style={delay(i)}
 								className="group rounded-2xl border border-baume-border bg-baume-ivory p-6 flex flex-col gap-4 hover:border-baume-burgundy/30 hover:shadow-sm transition-all"
 							>
 								<span className="h-11 w-11 rounded-full bg-baume-white border border-baume-border inline-flex items-center justify-center group-hover:bg-baume-burgundy/5 transition-colors">
@@ -381,7 +349,7 @@ export default function HomePage() {
 			{/* 9. MANIFESTE / VALEURS */}
 			<section className="baume-container py-16 md:py-24">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-					<div className="lg:col-span-4 lg:sticky lg:top-[120px]">
+					<div className="lg:col-span-4 lg:sticky lg:top-8">
 						<p className="text-[12px] uppercase tracking-[0.22em] text-baume-burgundy font-semibold mb-3">
 							Ce en quoi nous croyons
 						</p>
@@ -395,12 +363,11 @@ export default function HomePage() {
 							testées et recommandées par des femmes pour des femmes.
 						</p>
 					</div>
-					<div className="lg:col-span-8 flex flex-col gap-4 lg:gap-24">
-						{VALEURS.map((v, i) => (
+					<div className="lg:col-span-8 flex flex-col gap-4">
+						{VALEURS.map((v) => (
 							<div
 								key={v.n}
-								style={{ "--stack-top": `${120 + i * 22}px` }}
-								className="group rounded-3xl border border-baume-border bg-baume-white p-6 lg:p-10 lg:min-h-[210px] flex gap-5 items-start lg:sticky lg:top-[var(--stack-top)] lg:shadow-[0_-14px_34px_-24px_rgba(61,42,42,0.55)] hover:border-baume-burgundy/30 transition-colors"
+								className="group rounded-2xl border border-baume-border bg-baume-white p-6 flex gap-5 items-start hover:border-baume-burgundy/30 hover:shadow-sm transition-all"
 							>
 								<span className="text-[13px] font-mono font-bold text-baume-burgundy/35 shrink-0 mt-0.5 group-hover:text-baume-burgundy/70 transition-colors">
 									{v.n}
@@ -445,14 +412,7 @@ export default function HomePage() {
 						</div>
 						<div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
 							{guides.map((g, i) => (
-								<div
-									key={g.slug}
-									data-reveal
-									style={delay(i)}
-									className={i === 0 ? "md:col-span-2" : undefined}
-								>
-									<ArticleCard guide={g} featured={i === 0} />
-								</div>
+								<ArticleCard key={g.slug} guide={g} featured={i === 0} />
 							))}
 						</div>
 					</div>
@@ -475,10 +435,9 @@ export default function HomePage() {
 					}}
 				/>
 				<div className="relative baume-container py-20 md:py-28 text-center max-w-[820px] mx-auto">
-					<BaumeJar
-						className="mx-auto h-[300px] md:h-[380px] w-full max-w-[560px]"
-						fallback={<span className="text-[52px] leading-none">🌸</span>}
-					/>
+					<span className="text-[52px] leading-none" aria-hidden="true">
+						🌸
+					</span>
 					<blockquote className="mt-8 font-editorial text-[28px] md:text-[44px] lg:text-[52px] leading-[1.1] text-baume-white italic">
 						« Connaître son corps, c'est reprendre le pouvoir sur sa vie. »
 					</blockquote>
@@ -493,7 +452,7 @@ export default function HomePage() {
 							Trouver ma routine <ArrowRight className="h-4 w-4" />
 						</Link>
 						<Link
-							to="/a-propos"
+							to="/about"
 							className="h-12 px-8 inline-flex items-center rounded-full border border-baume-white/40 text-baume-white font-semibold text-[15px] hover:bg-baume-white/10 transition-colors"
 						>
 							Notre histoire
@@ -505,7 +464,7 @@ export default function HomePage() {
 			{/* 12. ATELIERS & EXPERTES */}
 			<section className="bg-baume-taupe/25 border-y border-baume-border">
 				<div className="baume-container py-16 md:py-24">
-					<div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+					<div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
 						<div>
 							<p className="text-[12px] uppercase tracking-[0.2em] text-baume-burgundy font-semibold mb-2">
 								Ateliers & expertes
@@ -523,10 +482,8 @@ export default function HomePage() {
 						</Link>
 					</div>
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-						{experts.map((e, i) => (
-							<div key={e.id} data-reveal style={delay(i % 3)}>
-								<ExpertCard expert={e} />
-							</div>
+						{experts.map((e) => (
+							<ExpertCard key={e.id} expert={e} />
 						))}
 					</div>
 				</div>
@@ -535,12 +492,12 @@ export default function HomePage() {
 			{/* 13. BOUTIQUE GENÈVE */}
 			<section className="baume-container py-16 md:py-24">
 				<div className="relative rounded-[28px] overflow-hidden border border-baume-border">
-					<div className="aspect-[16/10] md:aspect-[21/9] overflow-hidden">
+					<div className="aspect-[16/10] md:aspect-[21/9]">
 						<img
 							src="https://images.unsplash.com/photo-1777008873256-fcdf52ae61b3?crop=entropy&cs=srgb&fm=jpg&w=1600&q=85"
 							alt="Intérieur de la boutique Baume à Genève"
 							loading="lazy"
-							className="baume-drift w-full h-full object-cover"
+							className="w-full h-full object-cover"
 						/>
 					</div>
 					<div className="absolute inset-0 bg-gradient-to-tr from-baume-burgundy/90 via-baume-burgundy/55 to-transparent flex flex-col justify-end p-6 md:p-14">
@@ -586,7 +543,7 @@ export default function HomePage() {
 			{/* 14. AVIS CLIENTS */}
 			<section className="bg-baume-white border-y border-baume-border">
 				<div className="baume-container py-16 md:py-24">
-					<div data-reveal className="text-center max-w-[640px] mx-auto mb-12">
+					<div className="text-center max-w-[640px] mx-auto mb-12">
 						<p className="text-[12px] uppercase tracking-[0.2em] text-baume-burgundy font-semibold mb-3">
 							Elles en parlent
 						</p>
@@ -596,10 +553,8 @@ export default function HomePage() {
 						</h2>
 					</div>
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-						{reviews.map((r, i) => (
-							<div key={r.id} data-reveal style={delay(i)}>
-								<ReviewCard review={r} />
-							</div>
+						{reviews.map((r) => (
+							<ReviewCard key={r.id} review={r} />
 						))}
 					</div>
 					<div className="mt-10 text-center">
@@ -617,10 +572,10 @@ export default function HomePage() {
 			{showQuizPopup && (
 				<div className="fixed inset-0 z-50 flex items-center justify-center px-5">
 					<div
-						className="absolute inset-0 bg-baume-charcoal/40 backdrop-blur-sm animate-in fade-in duration-300"
+						className="absolute inset-0 bg-baume-charcoal/40 backdrop-blur-sm"
 						onClick={dismissPopup}
 					/>
-					<div className="relative bg-baume-white rounded-[32px] border border-baume-border p-8 md:p-10 max-w-[480px] w-full text-center shadow-2xl animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-500">
+					<div className="relative bg-baume-white rounded-[32px] border border-baume-border p-8 md:p-10 max-w-[480px] w-full text-center shadow-2xl">
 						<button
 							onClick={dismissPopup}
 							className="absolute top-4 right-4 h-8 w-8 rounded-full bg-baume-ivory text-baume-muted hover:text-baume-charcoal inline-flex items-center justify-center transition-colors"

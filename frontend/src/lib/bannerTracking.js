@@ -1,5 +1,3 @@
-import { capture } from "./analytics";
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Suivi des bannières promotionnelles (CTR = clics / affichages)
 //
@@ -88,7 +86,12 @@ export function trackBanner(eventType, banner) {
 	send(payload);
 
 	try {
-		capture(eventType === "view" ? "banner_viewed" : "banner_clicked", payload);
+		if (window.posthog?.capture) {
+			window.posthog.capture(
+				eventType === "view" ? "banner_viewed" : "banner_clicked",
+				payload,
+			);
+		}
 	} catch {
 		/* PostHog facultatif */
 	}

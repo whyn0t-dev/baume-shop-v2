@@ -1,18 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import useTilt from "./motion/useTilt";
 
 export default function BesoinCard({ need }) {
-  const tilt = useTilt(6);
   return (
     <Link
       to={`/shop/besoin/${need.slug}`}
       data-testid={`besoin-card-${need.slug}`}
-      {...tilt}
-      className="baume-tilt group relative block overflow-hidden rounded-2xl border border-baume-border bg-baume-white hover:border-baume-burgundy/40"
+      className="group relative block overflow-hidden rounded-2xl border border-baume-border bg-baume-white transition-all hover:border-baume-burgundy/40"
     >
-      <span className="baume-tilt__glow" aria-hidden="true" />
       <div className="aspect-[4/5] overflow-hidden bg-baume-ivory">
         <img
           src={need.image}
