@@ -7692,6 +7692,11 @@ launch-editor@^2.6.0:
     picocolors "^1.1.1"
     shell-quote "^1.8.3"
 
+lenis@^1.3.32:
+  version "1.3.32"
+  resolved "https://registry.yarnpkg.com/lenis/-/lenis-1.3.32.tgz#5b7c3f5e9e7045f14bb9941048a03a9013e66b62"
+  integrity sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig==
+
 leven@^3.1.0:
   version "3.1.0"
   resolved "https://registry.npmjs.org/leven/-/leven-3.1.0.tgz"
@@ -10519,6 +10524,11 @@ thenify-all@^1.0.0:
   integrity sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==
   dependencies:
     any-promise "^1.0.0"
+
+three@^0.188.0:
+  version "0.188.0"
+  resolved "https://registry.yarnpkg.com/three/-/three-0.188.0.tgz#879daea3c8c4236dc03ad440dc9cb06702d70b43"
+  integrity sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==
 
 throat@^6.0.1:
   version "6.0.2"

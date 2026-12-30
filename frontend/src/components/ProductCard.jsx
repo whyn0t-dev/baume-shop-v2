@@ -1,16 +1,20 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
+import useTilt from "./motion/useTilt";
 
 export default function ProductCard({ product, onQuickAdd }) {
+	const tilt = useTilt(6);
 	const hasDiscount =
 		product.compare_price && product.compare_price > product.price;
 
 	return (
 		<article
 			data-testid={`product-card-${product.slug}`}
-			className="group relative bg-baume-white border border-baume-border rounded-2xl overflow-hidden flex flex-col transition-all hover:border-baume-burgundy/30"
+			{...tilt}
+			className="baume-tilt group relative h-full bg-baume-white border border-baume-border rounded-2xl overflow-hidden flex flex-col hover:border-baume-burgundy/30"
 		>
+			<span className="baume-tilt__glow" aria-hidden="true" />
 			{/* IMAGE */}
 			<Link
 				to={`/produit/${product.slug}`}
