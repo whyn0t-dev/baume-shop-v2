@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -208,7 +206,7 @@ h3 {
 }
 
 .animate-loader-bar {
-    animation: loader-bar 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: loader-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .discount-input {
@@ -225,4 +223,99 @@ h3 {
   background: linear-gradient(90deg, #f0ede8 25%, #e8e4de 50%, #f0ede8 75%);
   background-size: 600px 100%;
   animation: shimmer 1.4s infinite linear;
+}
+
+/* ── Mouvement ─────────────────────────────────────────────────────────── */
+
+/* Entrée de page : opacité seule, pour ne pas décaler les éléments fixes. */
+@keyframes baume-page-enter {
+  from { opacity: 0; }
+}
+.baume-page-enter {
+  animation: baume-page-enter 0.35s ease-out;
+}
+
+/* Apparition au défilement (voir RevealObserver). */
+@keyframes baume-reveal-in {
+  from { opacity: 0; transform: translateY(32px); }
+}
+.baume-motion [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+.baume-motion [data-reveal][data-revealed] {
+  animation: baume-reveal-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+/* Cartes en relief (voir useTilt). */
+.baume-tilt {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.2s ease;
+}
+.baume-tilt__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255, 255, 255, 0.35), transparent 45%);
+}
+@media (hover: hover) {
+  .baume-tilt:hover {
+    box-shadow: 0 22px 44px -22px rgba(61, 42, 42, 0.45);
+  }
+  .baume-tilt:hover .baume-tilt__glow {
+    opacity: 1;
+  }
+}
+
+/* Autocollants */
+@keyframes baume-sticker-pop {
+  0% { opacity: 0; scale: 0.4; }
+  65% { opacity: 1; scale: 1.08; }
+}
+.baume-sticker {
+  rotate: var(--sticker-angle, 0deg);
+  animation: baume-sticker-pop 0.5s cubic-bezier(0.32, 0.86, 0.36, 1) backwards;
+}
+
+/* Bandeau défilant */
+@keyframes baume-marquee {
+  to { transform: translateX(-100%); }
+}
+.baume-marquee {
+  display: flex;
+  overflow: hidden;
+}
+.baume-marquee__row {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: baume-marquee 45s linear infinite;
+}
+.baume-marquee:hover .baume-marquee__row {
+  animation-play-state: paused;
+}
+
+/* Photos qui respirent au défilement, sans JavaScript, si le navigateur le permet. */
+@supports (animation-timeline: view()) {
+  @keyframes baume-drift {
+    from { transform: scale(1.2) translateY(-4%); }
+    to { transform: scale(1.12) translateY(4%); }
+  }
+  .baume-drift {
+    animation: baume-drift linear both;
+    animation-timeline: view();
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baume-page-enter,
+  .baume-sticker,
+  .baume-drift,
+  .baume-marquee__row {
+    animation: none;
+  }
+  .baume-tilt {
+    transform: none;
+  }
 }

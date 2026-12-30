@@ -12,11 +12,11 @@ export default function SiteLoader() {
 			return;
 		}
 
-		const t1 = setTimeout(() => setLeaving(true), 1900);
+		const t1 = setTimeout(() => setLeaving(true), 700);
 		const t2 = setTimeout(() => {
 			setHide(true);
 			sessionStorage.setItem("loader_shown", "true"); // ← Mémoriser
-		}, 2500);
+		}, 1200);
 
 		return () => {
 			clearTimeout(t1);
@@ -28,7 +28,7 @@ export default function SiteLoader() {
 
 	return (
 		<div
-			className={`fixed inset-0 z-[9999] overflow-hidden bg-baume-burgundyDark flex items-center justify-center transition-opacity duration-700 ${
+			className={`fixed inset-0 z-[9999] overflow-hidden bg-baume-burgundyDark flex items-center justify-center transition-opacity duration-500 ${
 				leaving ? "opacity-0" : "opacity-100"
 			}`}
 		>

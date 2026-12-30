@@ -6,60 +6,64 @@ import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import { CartProvider } from "./lib/cart";
 import { AuthProvider, useAuth } from "./lib/auth";
-import posthog from "posthog-js";
-
+import { initAnalytics } from "./lib/analytics";
+import { lazyPage, whenIdle } from "./lib/lazyPage";
 import HomePage from "./pages/HomePage";
-import ShopIndexPage from "./pages/ShopIndexPage";
-import CategoryPage from "./pages/CategoryPage";
-import ProductPage from "./pages/ProductPage";
-import CartPage from "./pages/CartPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import ConfirmationPage from "./pages/ConfirmationPage";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
-import FaqPage from "./pages/FaqPage";
-import StorePage from "./pages/StorePage";
-import AteliersPage from "./pages/AteliersPage";
-import { GuidesIndexPage, GuideDetailPage } from "./pages/GuidesPage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import AccountPage from "./pages/AccountPage";
-import { ForgotPasswordPage, ResetPasswordPage } from "./pages/PasswordPages";
-import { MentionsLegalesPage, CgvPage, PrivacyPage } from "./pages/LegalPages";
-import DashBoardAdmin from "./pages/DashBoardAdmin";
-import OrderItems from "./pages/OrderItems";
 import SiteLoader from "./components/SiteLoader";
-import NosExperts from "./pages/NosExperts";
-import AdminProductCreate from "./pages/AdminProductCreate";
-import AdminProductEdit from "./pages/AdminProductEdit";
-import AdminWorkshopForm from "./pages/AdminWorkshopForm";
-import NotFoundPage from "./pages/NotFoundPage";
-import NewsletterUnsubscribePage from "./pages/NewsletterUnsubscribePage";
-import QuizPage from "./pages/QuizPage";
-import QuizResultsPage from "./pages/QuizResultsPage";
-import OrderTrackingPage from "./pages/OrderTrackingPage";
-import AdminScannerPage from "./pages/AdminScannerPage";
-import EmailConfirmationPage from "./pages/EmailConfirmationPage";
-import AdminChatPage from "./pages/AdminChatPage";
-import CarteFidelitePage from "./pages/CarteFidelitePage";
-import IntimitePage from "./pages/IntimitePage";
-import SexualitePage from "./pages/SexualitePage";
-
 import ChatBubble from "./components/ChatBubble";
 import CookieBanner from "./components/CookieBanner";
-import { getConsent, applyConsent } from "./lib/consent";
-
 import ErrorBoundary, { ErrorBoundaryWithReset } from "./components/ErrorBoundary";
+import SmoothScroll from "./components/motion/SmoothScroll";
+import RevealObserver from "./components/motion/RevealObserver";
 
-import ReturnRequestPage from "./pages/ReturnRequestPage";
-import AdminReturnsPage from "./pages/AdminReturnsPage";
-import AdminCustomerPage from "./pages/AdminCustomerPage";
-
+// Chaque page est un fichier séparé, téléchargé à la visite.
+const ShopIndexPage = lazyPage(() => import("./pages/ShopIndexPage"));
+const CategoryPage = lazyPage(() => import("./pages/CategoryPage"));
+const ProductPage = lazyPage(() => import("./pages/ProductPage"));
+const CartPage = lazyPage(() => import("./pages/CartPage"));
+const CheckoutPage = lazyPage(() => import("./pages/CheckoutPage"));
+const ConfirmationPage = lazyPage(() => import("./pages/ConfirmationPage"));
+const AboutPage = lazyPage(() => import("./pages/AboutPage"));
+const ContactPage = lazyPage(() => import("./pages/ContactPage"));
+const FaqPage = lazyPage(() => import("./pages/FaqPage"));
+const StorePage = lazyPage(() => import("./pages/StorePage"));
+const AteliersPage = lazyPage(() => import("./pages/AteliersPage"));
+const GuidesIndexPage = lazyPage(() => import("./pages/GuidesPage"), "GuidesIndexPage");
+const GuideDetailPage = lazyPage(() => import("./pages/GuidesPage"), "GuideDetailPage");
+const LoginPage = lazyPage(() => import("./pages/LoginPage"));
+const RegisterPage = lazyPage(() => import("./pages/RegisterPage"));
+const AccountPage = lazyPage(() => import("./pages/AccountPage"));
+const ForgotPasswordPage = lazyPage(() => import("./pages/PasswordPages"), "ForgotPasswordPage");
+const ResetPasswordPage = lazyPage(() => import("./pages/PasswordPages"), "ResetPasswordPage");
+const MentionsLegalesPage = lazyPage(() => import("./pages/LegalPages"), "MentionsLegalesPage");
+const CgvPage = lazyPage(() => import("./pages/LegalPages"), "CgvPage");
+const PrivacyPage = lazyPage(() => import("./pages/LegalPages"), "PrivacyPage");
+const DashBoardAdmin = lazyPage(() => import("./pages/DashBoardAdmin"));
+const OrderItems = lazyPage(() => import("./pages/OrderItems"));
+const NosExperts = lazyPage(() => import("./pages/NosExperts"));
+const AdminProductCreate = lazyPage(() => import("./pages/AdminProductCreate"));
+const AdminProductEdit = lazyPage(() => import("./pages/AdminProductEdit"));
+const AdminWorkshopForm = lazyPage(() => import("./pages/AdminWorkshopForm"));
+const NotFoundPage = lazyPage(() => import("./pages/NotFoundPage"));
+const NewsletterUnsubscribePage = lazyPage(() => import("./pages/NewsletterUnsubscribePage"));
+const QuizPage = lazyPage(() => import("./pages/QuizPage"));
+const QuizResultsPage = lazyPage(() => import("./pages/QuizResultsPage"));
+const OrderTrackingPage = lazyPage(() => import("./pages/OrderTrackingPage"));
+const AdminScannerPage = lazyPage(() => import("./pages/AdminScannerPage"));
+const EmailConfirmationPage = lazyPage(() => import("./pages/EmailConfirmationPage"));
+const AdminChatPage = lazyPage(() => import("./pages/AdminChatPage"));
+const CarteFidelitePage = lazyPage(() => import("./pages/CarteFidelitePage"));
+const IntimitePage = lazyPage(() => import("./pages/IntimitePage"));
+const SexualitePage = lazyPage(() => import("./pages/SexualitePage"));
+const ReturnRequestPage = lazyPage(() => import("./pages/ReturnRequestPage"));
+const AdminReturnsPage = lazyPage(() => import("./pages/AdminReturnsPage"));
+const AdminCustomerPage = lazyPage(() => import("./pages/AdminCustomerPage"));
 const CaissePage = React.lazy(() => import("./pages/CaissePage"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   React.useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   return null;
@@ -92,12 +96,24 @@ function AppShell() {
   const { pathname } = useLocation();
   const isPos = pathname === "/caisse" || pathname.startsWith("/caisse/");
 
+  // Précharge les pages d'achat une fois l'affichage terminé.
+  React.useEffect(() => {
+    if (isPos) return undefined;
+    return whenIdle(() => {
+      import("./pages/ShopIndexPage").catch(() => {});
+      import("./pages/CategoryPage").catch(() => {});
+      import("./pages/ProductPage").catch(() => {});
+    });
+  }, [isPos]);
+
   return (
     <>
       {!isPos && <SiteLoader />}
       <ScrollToTop />
       {!isPos && <Header />}
       <main>
+        <React.Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+        <div className={isPos ? undefined : "baume-page-enter"}>
         <Routes>
           {/* La caisse gère sa propre session (activation par un admin). */}
           <Route
@@ -227,6 +243,8 @@ function AppShell() {
           <Route path="/carte" element={<CarteFidelitePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </div>
+        </React.Suspense>
       </main>
       {!isPos && (
         <>
@@ -252,29 +270,15 @@ function AppShell() {
   );
 }
 
-const consent = getConsent();
-posthog.init(process.env.REACT_APP_POSTHOG_KEY, {
-  api_host: process.env.REACT_APP_POSTHOG_HOST || "https://us.posthog.com",
-  capture_pageview: true,
-  capture_pageleave: true,
-  // ← Démarrer en opt-out si pas de consentement ou si refusé
-  opt_out_capturing_by_default: !consent?.choices?.analytics,
-});
-
-// Instance PostHog de Baume, utilisée par le bandeau de consentement et le suivi des bannières.
-// (Elle remplace l'instance du modèle Emergent qui était chargée par index.html.)
-if (typeof window !== "undefined") window.posthog = posthog;
-
-// Appliquer les préférences existantes au démarrage
-if (consent) {
-  applyConsent(consent.choices);
-}
+initAnalytics();
 
 export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <BrowserRouter>
+          <SmoothScroll />
+          <RevealObserver />
           <ErrorBoundaryWithReset>
             <AppShell />
           </ErrorBoundaryWithReset>
